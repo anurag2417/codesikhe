@@ -1,0 +1,48 @@
+{
+    "name": "codesikhe",
+    "version": "0.0.0",
+    "private": true,
+    "description": "CodeSikhe — learn Python and Ruby in the browser.",
+    "license": "UNLICENSED",
+    "packageManager": "pnpm@9.12.0",
+    "engines": {
+        "node": ">=24.0.0"
+    },
+    "scripts": {
+        "dev": "pnpm --parallel --filter @codesikhe/api --filter @codesikhe/web dev",
+        "build": "pnpm -r --filter \"./packages/**\" build && pnpm --filter @codesikhe/api build && pnpm --filter @codesikhe/web build",
+        "lint": "pnpm -r lint",
+        "typecheck": "pnpm -r typecheck",
+        "test": "pnpm -r test",
+        "test:api": "pnpm --filter @codesikhe/api test",
+        "test:web": "pnpm --filter @codesikhe/web test",
+        "test:shared": "pnpm --filter @codesikhe/shared test",
+        "check:env": "pnpm --filter @codesikhe/api exec tsx ../../scripts/check-env.ts",
+        "clean": "rimraf \"**/node_modules\" \"**/dist\" \"**/.turbo\" \"**/.vite\"",
+        "db:generate": "pnpm --filter @codesikhe/db exec prisma generate",
+        "db:migrate": "pnpm --filter @codesikhe/db exec prisma migrate dev",
+        "db:deploy": "pnpm --filter @codesikhe/db exec prisma migrate deploy",
+        "db:studio": "pnpm --filter @codesikhe/db exec prisma studio",
+        "db:seed": "pnpm --filter @codesikhe/db exec tsx prisma/seed/index.ts"
+    },
+    "devDependencies": {
+        "@eslint/js": "10.0.1",
+        "eslint": "^9",
+        "eslint-config-prettier": "10.1.8",
+        "eslint-plugin-react-hooks": "7.1.1",
+        "eslint-plugin-react-refresh": "0.5.7",
+        "globals": "17.13.0",
+        "prettier": "3.9.9",
+        "rimraf": "^6.0.1",
+        "typescript": "^5.6.3",
+        "typescript-eslint": "8.71.1"
+    },
+    "pnpm": {
+        "onlyBuiltDependencies": [
+            "@prisma/client",
+            "@prisma/engines",
+            "esbuild",
+            "prisma"
+        ]
+    }
+}

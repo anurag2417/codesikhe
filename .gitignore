@@ -1,0 +1,56 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+logs/
+pino-*.log
+
+# editors / os
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# test / coverage
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+
+# prisma
+packages/db/prisma/migrations/dev.db*
+*.db
+*.db-journal
+
+# vite
+.vite/
+apps/web/dist/
+
+# sentry
+.sentryclirc
+
+# misc
+.cache/
+.turbo/
+tmp/
+temp/

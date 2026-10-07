@@ -1,0 +1,12 @@
+// Full schema is defined in Phase 2.
+// This placeholder exists so `prisma generate` doesn't fail during Phase 1.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}

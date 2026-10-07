@@ -54,3 +54,5 @@ apps/web/dist/
 .turbo/
 tmp/
 temp/
+
+*.tsbuildinfo

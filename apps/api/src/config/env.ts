@@ -56,7 +56,6 @@ const EnvSchema = z
         }
         if (env.NODE_ENV === 'production' && !env.SENTRY_DSN) {
             // Warning only. Sentry stays optional.
-            // eslint-disable-next-line no-console
             console.warn('[env] SENTRY_DSN is not set in production; error reporting is disabled.');
         }
     });
@@ -68,7 +67,6 @@ if (!parsed.success) {
     const issues = parsed.error.issues
         .map((i) => `  - ${i.path.join('.') || '(root)'}: ${i.message}`)
         .join('\n');
-    // eslint-disable-next-line no-console
     console.error(`[env] Invalid environment configuration:\n${issues}`);
     process.exit(1);
 }

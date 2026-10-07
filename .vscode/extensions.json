@@ -1,0 +1,13 @@
+{
+    "recommendations": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "Prisma.prisma",
+        "bradlc.vscode-tailwindcss",
+        "mikestead.dotenv",
+        "eamodio.gitlens",
+        "usernamehw.errorlens",
+        "vitest.explorer",
+        "ms-playwright.playwright"
+    ]
+}

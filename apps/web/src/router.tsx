@@ -11,6 +11,9 @@ const PlaygroundPage = lazy(() => import('@/pages/public/PlaygroundPage'));
 const TermsPage = lazy(() => import('@/pages/public/TermsPage'));
 const PrivacyPage = lazy(() => import('@/pages/public/PrivacyPage'));
 const NotFoundPage = lazy(() => import('@/pages/public/NotFoundPage'));
+const RoadmapsPage = lazy(() => import('@/pages/public/RoadmapsPage'));
+const RoadmapDetailPage = lazy(() => import('@/pages/public/RoadmapDetailPage'));
+const CourseDetailPage = lazy(() => import('@/pages/public/CourseDetailPage'));
 
 // Auth
 const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
@@ -20,6 +23,10 @@ const VerifyEmailPage = lazy(() => import('@/pages/auth/VerifyEmailPage'));
 
 // Learner
 const ProfilePage = lazy(() => import('@/pages/learner/ProfilePage'));
+const MyCoursesPage = lazy(() => import('@/pages/learner/MyCoursesPage'));
+const DashboardPage = lazy(() => import('@/pages/learner/DashboardPage'));
+const ItemPage = lazy(() => import('@/pages/learner/ItemPage'));
+
 
 /**
  * A simple 404 fallback used inside Suspense. Routes should feel instant;
@@ -46,6 +53,9 @@ const routes: RouteObject[] = [
             // Public
             { index: true, element: withSuspense(<LandingPage />) },
             { path: 'playground', element: withSuspense(<PlaygroundPage />) },
+            { path: 'roadmaps', element: withSuspense(<RoadmapsPage />) },
+            { path: 'roadmaps/:slug', element: withSuspense(<RoadmapDetailPage />) },
+            { path: 'courses/:slug', element: withSuspense(<CourseDetailPage />) },
             { path: 'terms', element: withSuspense(<TermsPage />) },
             { path: 'privacy', element: withSuspense(<PrivacyPage />) },
 
@@ -60,18 +70,9 @@ const routes: RouteObject[] = [
                 element: <ProtectedRoute />,
                 children: [
                     { path: 'profile', element: withSuspense(<ProfilePage />) },
-                    {
-                        path: 'dashboard',
-                        element: withSuspense(
-                            <Placeholder title="Dashboard" body="Coming in Phase 6." />,
-                        ),
-                    },
-                    {
-                        path: 'my-courses',
-                        element: withSuspense(
-                            <Placeholder title="My Courses" body="Coming in Phase 6." />,
-                        ),
-                    },
+                    { path: 'dashboard', element: withSuspense(<DashboardPage />) },
+                    { path: 'my-courses', element: withSuspense(<MyCoursesPage />) },
+                    { path: 'items/:itemId', element: withSuspense(<ItemPage />) },
                 ],
             },
 
@@ -111,7 +112,6 @@ function Placeholder({ title, body }: { title: string; body: string }) {
 // Some public placeholder routes we don't build yet but the Navbar links to.
 // They redirect to / so nothing 404s.
 const redirectOnly: RouteObject[] = [
-    { path: '/roadmaps', element: <Navigate to="/" replace /> },
     { path: '/problems', element: <Navigate to="/" replace /> },
 ];
 

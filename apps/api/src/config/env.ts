@@ -6,7 +6,7 @@ import { z } from 'zod';
 // Load the root .env once, before anything else reads process.env.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootEnvPath = path.resolve(__dirname, '../../../../.env');
-loadDotenv({ path: rootEnvPath });
+loadDotenv({ path: rootEnvPath, quiet: true });
 
 const EnvSchema = z
     .object({
@@ -17,6 +17,9 @@ const EnvSchema = z
 
         DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
         DIRECT_URL: z.string().min(1, 'DIRECT_URL is required'),
+
+        TEST_DATABASE_URL: z.string().optional(),
+        TEST_DIRECT_URL: z.string().optional(),
 
         FIREBASE_PROJECT_ID: z.string().min(1, 'FIREBASE_PROJECT_ID is required'),
         FIREBASE_CLIENT_EMAIL: z.string().email('FIREBASE_CLIENT_EMAIL must be an email'),

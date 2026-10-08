@@ -42,3 +42,15 @@ export class TooManyRequestsError extends AppError {
         super(message, 429, 'TOO_MANY_REQUESTS');
     }
 }
+
+export class ConflictError extends AppError {
+    constructor(message = 'Conflict', details?: unknown) {
+        super(message, 409, 'CONFLICT', details);
+    }
+}
+
+export class UnprocessableEntityError extends AppError {
+    constructor(message = 'Unprocessable entity', details?: unknown) {
+        super(message, 422, 'UNPROCESSABLE_ENTITY', details);
+    }
+}

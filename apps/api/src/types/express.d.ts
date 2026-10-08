@@ -1,10 +1,18 @@
+import type { User } from '@codesikhe/db';
+
 declare global {
     namespace Express {
         interface Request {
+            /** Set by requestId middleware. Always present. */
             id: string;
-            /** Populated by authenticate in Phase 3. */
-            user?: unknown;
+
+            /**
+             * Set by authenticate middleware. Present only on routes that use it.
+             * Do not read this in routes that don't require auth.
+             */
+            user?: User;
         }
     }
 }
+
 export {};

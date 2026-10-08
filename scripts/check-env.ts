@@ -20,6 +20,8 @@ const Schema = z.object({
     CORS_ORIGIN: z.string().url(),
     DATABASE_URL: z.string().startsWith('postgresql://'),
     DIRECT_URL: z.string().startsWith('postgresql://'),
+    TEST_DATABASE_URL: z.string().startsWith('postgresql://').optional(),
+    TEST_DIRECT_URL: z.string().startsWith('postgresql://').optional(),
     FIREBASE_PROJECT_ID: z.string().min(1),
     FIREBASE_CLIENT_EMAIL: z.string().email(),
     FIREBASE_PRIVATE_KEY: z.string().includes('BEGIN PRIVATE KEY'),

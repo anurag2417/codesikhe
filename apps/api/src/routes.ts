@@ -1,12 +1,16 @@
 import { Router } from 'express';
 import { authRouter } from './features/auth/auth.routes.js';
+import { bookmarksRouter } from './features/bookmarks/bookmarks.routes.js';
 import { catalogRouter } from './features/catalog/catalog.routes.js';
 import { enrollmentsRouter } from './features/enrollments/enrollments.routes.js';
+import { feedbackRouter } from './features/feedback/feedback.routes.js';
 import { followsRouter } from './features/follows/follows.routes.js';
 import { healthRouter } from './features/health/health.routes.js';
 import { itemsRouter } from './features/items/items.routes.js';
+import { mcqsRouter } from './features/mcqs/mcqs.routes.js';
 import { problemsRouter } from './features/problems/problems.routes.js';
 import { progressRouter } from './features/progress/progress.routes.js';
+import { submissionsRouter } from './features/submissions/submissions.routes.js';
 import { usersRouter } from './features/users/users.routes.js';
 import { globalLimiter } from './middleware/rateLimit.js';
 
@@ -22,3 +26,7 @@ router.use(progressRouter);
 router.use(followsRouter);
 router.use(itemsRouter);
 router.use(problemsRouter);
+router.use(submissionsRouter);
+router.use(mcqsRouter);
+router.use(bookmarksRouter);
+router.use(feedbackRouter);

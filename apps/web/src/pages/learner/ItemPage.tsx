@@ -6,6 +6,8 @@ import { useCompleteReadingItem } from '@/api/progress';
 import { useAuth } from '@/hooks/useAuth';
 import { api } from '@/lib/apiClient';
 import { MarkdownView } from '@/components/markdown/MarkdownView';
+import { McqQuestion } from '@/components/mcq/McqQuestion';
+import { InlineCodeEditor } from '@/components/editor/InlineCodeEditor';
 import type { ItemSummary, ModuleWithItems } from '@codesikhe/shared';
 
 // --- Types ---
@@ -150,16 +152,35 @@ export default function ItemPage() {
                             </Button>
                         </div>
                     </div>
-                ) : context.item.type === 'MCQ' ? (
-                    <PlaceholderCard
-                        title={`Quiz ${context.item.mcqCode}`}
-                        description="Interactive quizzes arrive in Phase 7. For now you can view this from the Problem Bank."
-                    />
+                ) : context.item.type === 'MCQ' && context.item.mcqCode ? (
+                    <div className="rounded-md border border-border p-4">
+                        <McqQuestion code={context.item.mcqCode} />
+                    </div>
+                ) : context.item.type === 'CODING' && context.item.problemCode ? (
+                    <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                            <p className="text-sm text-muted-foreground">
+                                Problem{' '}
+                                <span className="font-mono text-foreground">
+                                    {context.item.problemCode}
+                                </span>
+                            </p>
+                            <Link
+                                to={`/problems/${context.item.problemCode}`}
+                                className="text-xs text-muted-foreground hover:text-foreground"
+                            >
+                                Open in Problem Bank →
+                            </Link>
+                        </div>
+                        <InlineCodeEditor
+                            problemCode={context.item.problemCode}
+                            scope={`item-${context.item.id}`}
+                        />
+                    </div>
                 ) : (
                     <PlaceholderCard
-                        title={`Problem ${context.item.problemCode}`}
-                        description="The full problem editor arrives in Phase 7. For now, open the playground to try your code."
-                        cta={{ to: '/playground', label: 'Open playground' }}
+                        title="Item not available"
+                        description="This item has no linked content yet."
                     />
                 )}
 

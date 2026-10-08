@@ -88,6 +88,12 @@ export function Navbar() {
                                     <DropdownMenuItem onSelect={() => navigate('/my-courses')}>
                                         My Courses
                                     </DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => navigate('/submissions')}>
+                                        Submissions
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem onSelect={() => navigate('/bookmarks')}>
+                                        Bookmarks
+                                    </DropdownMenuItem>
                                     <DropdownMenuItem onSelect={() => navigate('/profile')}>
                                         Profile
                                     </DropdownMenuItem>

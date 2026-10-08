@@ -1,5 +1,5 @@
 import { lazy, Suspense, type ReactNode } from 'react';
-import { createBrowserRouter, Navigate, type RouteObject } from 'react-router-dom';
+import { createBrowserRouter, type RouteObject } from 'react-router-dom';
 import { AppShell } from '@/components/layout/AppShell';
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute';
 import { AdminRoute } from '@/components/layout/AdminRoute';
@@ -8,12 +8,12 @@ import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
 // Public
 const LandingPage = lazy(() => import('@/pages/public/LandingPage'));
 const PlaygroundPage = lazy(() => import('@/pages/public/PlaygroundPage'));
-const TermsPage = lazy(() => import('@/pages/public/TermsPage'));
-const PrivacyPage = lazy(() => import('@/pages/public/PrivacyPage'));
-const NotFoundPage = lazy(() => import('@/pages/public/NotFoundPage'));
 const RoadmapsPage = lazy(() => import('@/pages/public/RoadmapsPage'));
 const RoadmapDetailPage = lazy(() => import('@/pages/public/RoadmapDetailPage'));
 const CourseDetailPage = lazy(() => import('@/pages/public/CourseDetailPage'));
+const TermsPage = lazy(() => import('@/pages/public/TermsPage'));
+const PrivacyPage = lazy(() => import('@/pages/public/PrivacyPage'));
+const NotFoundPage = lazy(() => import('@/pages/public/NotFoundPage'));
 
 // Auth
 const LoginPage = lazy(() => import('@/pages/auth/LoginPage'));
@@ -23,15 +23,17 @@ const VerifyEmailPage = lazy(() => import('@/pages/auth/VerifyEmailPage'));
 
 // Learner
 const ProfilePage = lazy(() => import('@/pages/learner/ProfilePage'));
-const MyCoursesPage = lazy(() => import('@/pages/learner/MyCoursesPage'));
 const DashboardPage = lazy(() => import('@/pages/learner/DashboardPage'));
+const MyCoursesPage = lazy(() => import('@/pages/learner/MyCoursesPage'));
 const ItemPage = lazy(() => import('@/pages/learner/ItemPage'));
+const ProblemBankPage = lazy(() => import('@/pages/learner/ProblemBankPage'));
+const ProblemPage = lazy(() => import('@/pages/learner/ProblemPage'));
+const SubmissionsPage = lazy(() => import('@/pages/learner/SubmissionsPage'));
+const BookmarksPage = lazy(() => import('@/pages/learner/BookmarksPage'));
 
+// Admin
+const AdminDashboardPage = lazy(() => import('@/pages/admin/AdminDashboardPage'));
 
-/**
- * A simple 404 fallback used inside Suspense. Routes should feel instant;
- * this avoids a layout shift for pages that haven't loaded their chunk yet.
- */
 function RouteFallback(): ReactNode {
     return (
         <div className="min-h-[40vh] flex items-center justify-center">
@@ -56,6 +58,8 @@ const routes: RouteObject[] = [
             { path: 'roadmaps', element: withSuspense(<RoadmapsPage />) },
             { path: 'roadmaps/:slug', element: withSuspense(<RoadmapDetailPage />) },
             { path: 'courses/:slug', element: withSuspense(<CourseDetailPage />) },
+            { path: 'problems', element: withSuspense(<ProblemBankPage />) },
+            { path: 'problems/:code', element: withSuspense(<ProblemPage />) },
             { path: 'terms', element: withSuspense(<TermsPage />) },
             { path: 'privacy', element: withSuspense(<PrivacyPage />) },
 
@@ -73,6 +77,8 @@ const routes: RouteObject[] = [
                     { path: 'dashboard', element: withSuspense(<DashboardPage />) },
                     { path: 'my-courses', element: withSuspense(<MyCoursesPage />) },
                     { path: 'items/:itemId', element: withSuspense(<ItemPage />) },
+                    { path: 'submissions', element: withSuspense(<SubmissionsPage />) },
+                    { path: 'bookmarks', element: withSuspense(<BookmarksPage />) },
                 ],
             },
 
@@ -80,14 +86,7 @@ const routes: RouteObject[] = [
             {
                 path: 'admin',
                 element: <AdminRoute />,
-                children: [
-                    {
-                        index: true,
-                        element: withSuspense(
-                            <Placeholder title="Admin" body="Admin panel arrives in Phase 8." />,
-                        ),
-                    },
-                ],
+                children: [{ index: true, element: withSuspense(<AdminDashboardPage />) }],
             },
 
             // Catch-all
@@ -96,23 +95,4 @@ const routes: RouteObject[] = [
     },
 ];
 
-/**
- * Placeholder used until later phases fill in real pages. Keeps links
- * functional from day one.
- */
-function Placeholder({ title, body }: { title: string; body: string }) {
-    return (
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16">
-            <h1 className="text-3xl font-semibold tracking-tight">{title}</h1>
-            <p className="text-sm text-muted-foreground mt-2">{body}</p>
-        </div>
-    );
-}
-
-// Some public placeholder routes we don't build yet but the Navbar links to.
-// They redirect to / so nothing 404s.
-const redirectOnly: RouteObject[] = [
-    { path: '/problems', element: <Navigate to="/" replace /> },
-];
-
-export const router = createBrowserRouter([...routes, ...redirectOnly]);
+export const router = createBrowserRouter(routes);

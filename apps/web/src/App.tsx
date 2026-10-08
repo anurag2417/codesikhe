@@ -7,6 +7,7 @@ import { useAuthStore, type AppUser } from '@/store/authStore';
 import { useTheme } from '@/hooks/useTheme';
 import { router } from '@/router';
 import { Toaster } from '@/components/ui/sonner';
+import { preloadRuntimes } from '@/runtime/runtimeLoader';
 
 interface SessionResponse {
     user: AppUser;
@@ -43,6 +44,12 @@ export default function App() {
         void getRedirectResult(firebaseAuth).catch((err) => {
             console.warn('[auth] redirect result error', err);
         });
+    }, []);
+
+    // Preload Python and Ruby runtimes in the background so the first Run
+    // feels fast. Runs once per page load.
+    useEffect(() => {
+        preloadRuntimes();
     }, []);
 
     useEffect(() => {

@@ -7,6 +7,7 @@ import { ErrorBoundary } from '@/components/layout/ErrorBoundary';
 
 // Public
 const LandingPage = lazy(() => import('@/pages/public/LandingPage'));
+const PlaygroundPage = lazy(() => import('@/pages/public/PlaygroundPage'));
 const TermsPage = lazy(() => import('@/pages/public/TermsPage'));
 const PrivacyPage = lazy(() => import('@/pages/public/PrivacyPage'));
 const NotFoundPage = lazy(() => import('@/pages/public/NotFoundPage'));
@@ -44,6 +45,7 @@ const routes: RouteObject[] = [
         children: [
             // Public
             { index: true, element: withSuspense(<LandingPage />) },
+            { path: 'playground', element: withSuspense(<PlaygroundPage />) },
             { path: 'terms', element: withSuspense(<TermsPage />) },
             { path: 'privacy', element: withSuspense(<PrivacyPage />) },
 
@@ -111,7 +113,6 @@ function Placeholder({ title, body }: { title: string; body: string }) {
 const redirectOnly: RouteObject[] = [
     { path: '/roadmaps', element: <Navigate to="/" replace /> },
     { path: '/problems', element: <Navigate to="/" replace /> },
-    { path: '/playground', element: <Navigate to="/" replace /> },
 ];
 
 export const router = createBrowserRouter([...routes, ...redirectOnly]);

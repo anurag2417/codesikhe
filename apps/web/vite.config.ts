@@ -11,6 +11,12 @@ export default defineConfig({
             '@': path.resolve(import.meta.dirname, './src'),
         },
     },
+    worker: {
+        format: 'es',
+    },
+    optimizeDeps: {
+        include: ['@ruby/wasm-wasi/dist/browser'],
+    },
     server: {
         port: 5173,
         strictPort: true,
